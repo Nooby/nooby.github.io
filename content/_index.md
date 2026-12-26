@@ -1,5 +1,4 @@
 ---
-layout: portfolio
 title: Home
 description: Tech lead building robust and scalable software for fintech, logistics, and aviation.
 ---
@@ -9,7 +8,7 @@ description: Tech lead building robust and scalable software for fintech, logist
   <h1 id="hero-title">Building robust software for <span>complex systems</span></h1>
   <p class="hero__summary">I lead teams and build scalable software for financial technology, logistics, and aviation.</p>
   <div class="actions">
-    <a class="button button--primary" href="{{ '/docs/CV_EN.pdf' | relative_url }}">Download my CV</a>
+    <a class="button button--primary" href="{{< relurl "docs/CV_EN.pdf" >}}">Download my CV</a>
     <a class="button button--secondary" href="#contact">Get in touch</a>
   </div>
 </section>
@@ -33,7 +32,7 @@ description: Tech lead building robust and scalable software for fintech, logist
       </ul>
     </div>
     <figure class="about__portrait">
-      <img src="{{ '/media/Photo_Portrait.jpg' | relative_url }}" alt="Portrait of Giuliano Di Pasquale" width="2845" height="3658">
+      <img src="{{< relurl "media/Photo_Portrait.jpg" >}}" alt="Portrait of Giuliano Di Pasquale" width="2845" height="3658">
     </figure>
   </div>
 </section>
@@ -157,6 +156,6 @@ description: Tech lead building robust and scalable software for fintech, logist
   <div class="section__body">
     <p>I welcome conversations about software engineering, technical leadership, and consulting work.</p>
     <a class="contact__email" href="mailto:giuliano@dipasquale.dev">giuliano@dipasquale.dev</a>
-    <p class="contact__links"><a href="https://github.com/Nooby">GitHub</a><span aria-hidden="true">·</span><a href="https://linkedin.com/in/giulianodipasquale">LinkedIn</a><span aria-hidden="true">·</span><a href="{{ '/docs/CV_EN.pdf' | relative_url }}">Download CV</a></p>
+    <p class="contact__links"><a href="https://github.com/Nooby">GitHub</a><span aria-hidden="true">·</span><a href="https://linkedin.com/in/giulianodipasquale">LinkedIn</a><span aria-hidden="true">·</span><a href="{{< relurl "docs/CV_EN.pdf" >}}">Download CV</a></p>
   </div>
 </section>

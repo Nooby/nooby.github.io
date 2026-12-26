@@ -1,0 +1,10 @@
+baseURL = "https://dipasquale.dev/"
+locale = "en"
+title = "Giuliano Di Pasquale"
+disableKinds = ["taxonomy", "term", "rss"]
+
+[params]
+  description = "Tech lead building robust and scalable software for fintech, logistics, and aviation."
+
+[markup.goldmark.renderer]
+  unsafe = true
