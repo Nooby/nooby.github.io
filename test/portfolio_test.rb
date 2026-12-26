@@ -6,6 +6,7 @@ class PortfolioTest < Minitest::Test
     @layout = File.read(File.expand_path("../_layouts/portfolio.html", __dir__))
     @styles = File.read(File.expand_path("../media/portfolio.css", __dir__))
     @not_found = File.read(File.expand_path("../404.md", __dir__))
+    @project = File.read(File.expand_path("../AoC/index.md", __dir__))
   end
 
   def test_main_sections_are_present
@@ -62,5 +63,20 @@ class PortfolioTest < Minitest::Test
   def test_not_found_page_uses_portfolio_layout
     assert_match(/^layout: portfolio$/, @not_found)
     assert_includes @not_found, "{{ '/' | relative_url }}"
+  end
+
+  def test_project_and_not_found_pages_publish_go_import_metadata
+    [@project, @not_found].each do |page|
+      assert_match(/^go_import: true$/, page)
+    end
+    assert_match(/if page\.go_import.*<meta name="go-import" content="dipasquale\.dev\/AoC git https:\/\/github\.com\/Nooby\/AoC26">/, @layout)
+  end
+
+  def test_project_page_links_to_source_and_progress
+    assert_match(/^layout: portfolio$/, @project)
+    assert_includes @project, "https://github.com/Nooby/AoC26"
+    assert_includes @project, "https://github.com/Nooby/AoC26#readme"
+    assert_includes @project, "dipasquale.dev/AoC/grid"
+    refute_includes @page, 'href="{{ \'/AoC/'
   end
 end
