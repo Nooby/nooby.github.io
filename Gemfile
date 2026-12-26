@@ -5,7 +5,6 @@ require 'csv'
 require 'open-uri'
 
 gem 'github-pages'
-gem 'narray'
 gem 'jekyll-paginate'
 gem 'html-proofer'
 gem 'webrick'
