@@ -1,8 +1,8 @@
 ---
-layout: portfolio
 title: Advent of Code
 description: Go solutions to Advent of Code puzzles.
 go_import: true
+url: /AoC/
 ---
 
 <section class="hero" aria-labelledby="project-title">

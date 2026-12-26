@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="{{ .Description | default .Site.Params.description }}">
+  <meta name="theme-color" content="#f8f7f4">
+  {{ if or .Params.go_import (eq .Kind "404") }}<meta name="go-import" content="dipasquale.dev/AoC git https://github.com/Nooby/AoC26">{{ end }}
+  <title>{{ if eq .Kind "404" }}404 | {{ else if not .IsHome }}{{ .Title }} | {{ end }}{{ .Site.Title }}</title>
+  {{ partial "analytics.html" . }}
+  <link rel="stylesheet" href="{{ "media/portfolio.css" | relURL }}">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="site-header__brand" href="{{ "" | relURL }}" aria-label="Giuliano Di Pasquale CV">Giuliano Di Pasquale</a>
+    <nav aria-label="Main navigation">
+      <a href="{{ "" | relURL }}#about">About</a>
+      <a href="{{ "" | relURL }}#experience">Experience</a>
+      <a href="{{ "" | relURL }}#skills">Skills</a>
+      <a href="{{ "" | relURL }}#education">Education</a>
+      <a href="{{ "" | relURL }}#contact">Contact</a>
+    </nav>
+  </header>
+  <main id="main">
+    {{ block "main" . }}{{ end }}
+  </main>
+  <footer class="site-footer">
+    <p>Giuliano Di Pasquale · Potsdam, Germany</p>
+    <a href="{{ "" | relURL }}#home">Back to top ↑</a>
+  </footer>
+</body>
+</html>
