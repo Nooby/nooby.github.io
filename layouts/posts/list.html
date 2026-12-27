@@ -1,0 +1,11 @@
+{{ define "main" }}
+  {{ .Content }}
+  <section class="section" aria-labelledby="posts-heading">
+    <div class="section__heading">
+      <h2 id="posts-heading">Posts</h2>
+    </div>
+    <div class="section__body">
+      {{ partial "post-list.html" (dict "pages" .RegularPages.ByDate.Reverse "empty" "No posts yet." "showSummary" true "showDate" true) }}
+    </div>
+  </section>
+{{ end }}

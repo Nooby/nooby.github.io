@@ -37,3 +37,13 @@ url: /AoC/
     <p>The source code is hosted at <a href="https://github.com/Nooby/AoC26">github.com/Nooby/AoC26</a>.</p>
   </div>
 </section>
+
+<section class="section" aria-labelledby="aoc-posts">
+  <div class="section__heading">
+    <p class="eyebrow">From the blog</p>
+    <h2 id="aoc-posts">Advent of Code posts</h2>
+  </div>
+  <div class="section__body">
+    {{< aoc-posts >}}
+  </div>
+</section>

@@ -1,0 +1,18 @@
+{{- $pages := .pages -}}
+{{- $showSummary := .showSummary -}}
+{{- $showDate := .showDate -}}
+{{- if $pages -}}
+  <ul class="post-list">
+    {{- range $pages }}
+      <li class="post-list__item">
+        <article>
+          <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+          {{- if $showDate }}<p class="post-list__meta"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time></p>{{ end }}
+          {{- if $showSummary }}{{ with .Summary }}<p class="post-list__summary">{{ . | plainify }}</p>{{ end }}{{ end }}
+        </article>
+      </li>
+    {{- end }}
+  </ul>
+{{- else }}
+  <p>{{ .empty }}</p>
+{{- end }}

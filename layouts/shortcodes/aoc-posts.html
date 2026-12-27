@@ -1,0 +1,16 @@
+{{- $posts := where site.RegularPages "Section" "posts" -}}
+{{- $matchingPosts := slice -}}
+{{- range $posts -}}
+  {{- $matchesTag := false -}}
+  {{- range .Params.tags -}}
+    {{- $tag := lower . -}}
+    {{- if or (eq $tag "adventofcode") (eq $tag "aoc") -}}
+      {{- $matchesTag = true -}}
+    {{- end -}}
+  {{- end -}}
+  {{- if $matchesTag -}}
+    {{- $matchingPosts = $matchingPosts | append . -}}
+  {{- end -}}
+{{- end -}}
+{{- $matchingPosts = sort $matchingPosts "Date" "desc" -}}
+{{ partial "post-list.html" (dict "pages" $matchingPosts "empty" "No Advent of Code posts yet." "showSummary" false "showDate" false) }}
