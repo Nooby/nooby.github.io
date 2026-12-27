@@ -10,10 +10,5 @@ Install Hugo 0.173.1, then run:
 hugo server
 ```
 
-Build the site with `hugo`. Run the site tests with:
-
-```sh
-python3 -m unittest discover -s test
-```
-
+Build the site with `hugo`.
 GitHub Pages must use **GitHub Actions** as its publishing source.
